@@ -1,0 +1,24 @@
+# Android / Gradle
+.gradle/
+build/
+app/build/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Локальная конфигурация (путь к SDK) — у каждого своя
+local.properties
+
+# IDE
+.idea/
+*.iml
+
+# Kotlin
+.kotlin/
+
+# macOS
+.DS_Store
+**/.DS_Store
+
+# Логи и временные файлы
+*.log

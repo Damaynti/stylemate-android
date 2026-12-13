@@ -1,0 +1,290 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Все тексты интерфейса приложения.
+    Раньше строки были захардкожены прямо в Composable и в ViewModel — их нельзя
+    было перевести и трудно было найти. Теперь каждый текст здесь, а в коде
+    используется stringResource(R.string.…) или context.getString(…).
+
+    Плейсхолдеры %1$s / %1$d подставляются через аргументы:
+        stringResource(R.string.home_greeting)                       // "Привет!"
+        stringResource(R.string.wardrobe_count, items.size)          // "В гардеробе 19 вещей"
+-->
+<resources>
+    <string name="app_name">StyleMate</string>
+
+    <!-- ============ названия категорий, типов, сезонов, стилей, цветов ============ -->
+    <string name="category_top">Верх</string>
+    <string name="category_bottom">Низ</string>
+    <string name="category_shoes">Обувь</string>
+    <string name="category_outer">Верхняя одежда</string>
+    <string name="category_accessory">Аксессуары</string>
+
+    <string name="kind_top">верх</string>
+    <string name="kind_dress">платье</string>
+    <string name="kind_bottom">низ</string>
+    <string name="kind_outer">верхняя одежда</string>
+    <string name="kind_shoes">обувь</string>
+    <string name="kind_accessory">аксессуар</string>
+
+    <string name="season_spring">Весна</string>
+    <string name="season_summer">Лето</string>
+    <string name="season_autumn">Осень</string>
+    <string name="season_winter">Зима</string>
+    <string name="season_demi">Межсезонье</string>
+
+    <string name="style_casual">Повседневный</string>
+    <string name="style_business">Деловой</string>
+    <string name="style_sport">Спортивный</string>
+    <string name="style_minimal">Минимализм</string>
+
+    <string name="occasion_everyday">На каждый день</string>
+    <string name="occasion_work">На работу</string>
+    <string name="occasion_walk">На прогулку</string>
+    <string name="occasion_party">На вечеринку</string>
+
+    <string name="color_white">Белый</string>
+    <string name="color_black">Чёрный</string>
+    <string name="color_beige">Бежевый</string>
+    <string name="color_grey">Серый</string>
+    <string name="color_blue">Синий</string>
+    <string name="color_denim">Джинсовый</string>
+    <string name="color_red">Красный</string>
+    <string name="color_pink">Розовый</string>
+    <string name="color_green">Зелёный</string>
+    <string name="color_brown">Коричневый</string>
+
+    <!-- ============ названия комплектов и причины выбора ============ -->
+    <string name="suggestion_name_dress">Платье и %1$s</string>
+    <string name="suggestion_name_work">Деловой образ: %1$s</string>
+    <string name="suggestion_name_party">Вечерний образ: %1$s</string>
+    <string name="suggestion_name_walk">Прогулка: %1$s</string>
+    <string name="suggestion_name_everyday">На каждый день: %1$s</string>
+    <string name="reason_dress_look">Платье собрано с обувью и аксессуарами — низ к платью не добавляется.</string>
+    <string name="reason_top_bottom_look">Собран по схеме «верх + низ + обувь», поэтому образ полный.</string>
+    <string name="reason_season">Сезон «%1$s»: все вещи подходят для этой погоды.</string>
+    <string name="reason_style">Стиль «%1$s»: %2$d из %3$d вещей этого стиля.</string>
+    <string name="reason_colors_neutral">Цвета сочетаются: %1$d%% вещей нейтральных оттенков (%2$s).</string>
+    <string name="reason_colors_contrast">Цвета: %1$s — контрастная пара, образ не сливается.</string>
+
+    <!-- ============ вкладки нижней панели ============ -->
+    <string name="tab_home">Главная</string>
+    <string name="tab_wardrobe">Гардероб</string>
+    <string name="tab_outfits">Образы</string>
+    <string name="tab_stylist">ИИ-стилист</string>
+    <string name="tab_profile">Профиль</string>
+
+    <!-- ============ ошибки ============ -->
+    <string name="error_item_not_found">Вещь не найдена</string>
+    <string name="error_photo_save">Не удалось сохранить фото</string>
+    <string name="error_camera_cancelled">Съёмка отменена</string>
+    <string name="error_camera_open">Не удалось открыть камеру</string>
+    <string name="error_no_camera_app">На устройстве нет приложения камеры</string>
+    <string name="error_add_photo_first">Сначала добавьте фото</string>
+    <string name="error_photo_processing">Не удалось обработать фото</string>
+    <string name="error_need_two_items_in_wardrobe">Нужно минимум 2 вещи в гардеробе</string>
+    <string name="error_not_enough_items">Не хватает вещей для комплекта: нужны верх и низ (или платье) и обувь под этот сезон</string>
+    <string name="stylist_match_percent">Совпадение %1$d%%</string>
+    <string name="stylist_why">Почему так</string>
+    <string name="wardrobe_empty_title">Гардероб пока пуст</string>
+    <string name="wardrobe_empty_subtitle">Добавьте первую вещь — и стилист сможет собирать образы</string>
+    <string name="wardrobe_category_empty_title">В этой категории пусто</string>
+    <string name="wardrobe_category_empty_subtitle">Выберите другую категорию или добавьте вещь</string>
+    <string name="add_ai_result">Предположение: %1$s, %2$s · уверенность %3$d%%. %4$s. Проверьте и поправьте при необходимости.</string>
+    <string name="add_color_selected">Выбрано: %1$s</string>
+    <string name="season_not_set">Не указан</string>
+    <string name="label_season">Сезон</string>
+
+    <!-- ============ склонения (plurals) ============ -->
+    <plurals name="items_count">
+        <item quantity="one">%1$d вещь</item>
+        <item quantity="few">%1$d вещи</item>
+        <item quantity="many">%1$d вещей</item>
+        <item quantity="other">%1$d вещи</item>
+    </plurals>
+    <plurals name="outfits_count">
+        <item quantity="one">%1$d образ</item>
+        <item quantity="few">%1$d образа</item>
+        <item quantity="many">%1$d образов</item>
+        <item quantity="other">%1$d образа</item>
+    </plurals>
+
+    <!-- ============ главная ============ -->
+    <string name="home_greeting">Привет!</string>
+    <string name="home_in_wardrobe">В гардеробе %1$s</string>
+    <string name="home_look_of_day">Образ дня</string>
+    <string name="home_all_outfits">Все образы</string>
+    <string name="home_no_outfits_title">Образов пока нет</string>
+    <string name="home_no_outfits_subtitle">Соберите первый комплект из своих вещей</string>
+    <string name="home_recently_added">Недавно добавлено</string>
+    <string name="home_wardrobe_link">Гардероб</string>
+    <string name="home_wardrobe_empty_title">Гардероб пуст</string>
+    <string name="home_wardrobe_empty_subtitle">Добавьте первую вещь — и она появится здесь</string>
+    <string name="home_recommendations">Рекомендации для тебя</string>
+    <string name="home_no_recommendations">Пока нечего рекомендовать: соберите больше образов.</string>
+    <string name="home_view_outfit">Посмотреть образ</string>
+    <string name="home_stylist_card_text">Подберёт комплект из ваших вещей по поводу и стилю.</string>
+    <string name="home_pick_outfit">Подобрать образ</string>
+
+    <!-- ============ гардероб ============ -->
+    <string name="wardrobe_title">Гардероб</string>
+    <string name="wardrobe_add">Добавить вещь</string>
+    <string name="wardrobe_filter_all">Все</string>
+
+    <!-- ============ карточка вещи ============ -->
+    <string name="item_title">Вещь</string>
+    <string name="item_not_found">Вещь не найдена</string>
+    <string name="item_label_category">Категория</string>
+    <string name="item_label_color">Цвет</string>
+    <string name="item_label_style">Стиль</string>
+    <string name="item_edit">Редактировать</string>
+    <string name="item_delete">Удалить вещь</string>
+    <string name="item_delete_title">Удалить вещь?</string>
+    <string name="item_delete_text">«%1$s» исчезнет из гардероба и из образов. Действие нельзя отменить.</string>
+    <string name="action_delete">Удалить</string>
+    <string name="action_cancel">Отмена</string>
+    <string name="action_back">Назад</string>
+
+    <!-- ============ образы ============ -->
+    <string name="outfits_title">Образы</string>
+    <string name="outfits_create">Собрать образ</string>
+    <string name="outfits_create_first">Собрать первый образ</string>
+    <string name="outfits_empty_title">Образов пока нет</string>
+    <string name="outfits_empty_subtitle">Соберите комплект из вещей своего гардероба</string>
+    <string name="outfit_title">Образ</string>
+    <string name="outfit_not_found">Образ не найден</string>
+    <string name="outfit_edit">Изменить</string>
+    <string name="outfit_edit_button">Изменить образ</string>
+    <string name="outfit_delete">Удалить образ</string>
+    <string name="outfit_default_description">Комплект из %1$d вещей</string>
+
+    <!-- ============ конструктор образа ============ -->
+    <string name="create_outfit_new">Новый образ</string>
+    <string name="create_outfit_edit">Редактирование образа</string>
+    <string name="create_outfit_name_hint">Название образа</string>
+    <string name="create_outfit_description_hint">Описание (необязательно)</string>
+    <string name="create_outfit_selected">Выбрано: %1$d</string>
+    <string name="create_outfit_hint">Отметьте вещи ниже — по одной из каждой категории получится готовый комплект.</string>
+    <string name="create_outfit_save">Сохранить образ</string>
+    <string name="create_outfit_save_changes">Сохранить изменения</string>
+
+    <!-- ============ добавление вещи ============ -->
+    <string name="add_title_new">Новая вещь</string>
+    <string name="add_title_edit">Редактирование</string>
+    <string name="add_camera">Камера</string>
+    <string name="add_gallery">Галерея</string>
+    <string name="add_ai_button">Определить с помощью ИИ</string>
+    <string name="add_ai_hint">Подскажем категорию и цвет по фото. Сейчас это простые правила по среднему цвету снимка — не нейросеть.</string>
+    <string name="add_ai_detect">Определить</string>
+    <string name="add_field_name">Название</string>
+    <string name="add_name_hint">Например, белая футболка</string>
+    <string name="add_field_category">Категория</string>
+    <string name="add_field_color">Цвет</string>
+    <string name="add_field_season">Сезон</string>
+    <string name="add_field_style">Стиль</string>
+    <string name="add_save">Добавить в гардероб</string>
+    <string name="add_save_changes">Сохранить изменения</string>
+
+    <!-- ============ ИИ-стилист ============ -->
+    <string name="stylist_title">ИИ-стилист</string>
+    <string name="stylist_subtitle">Подберёт комплект из ваших %1$s по поводу и стилю.</string>
+    <string name="stylist_occasion">Повод</string>
+    <string name="stylist_style">Стиль</string>
+    <string name="stylist_season">Сезон</string>
+    <string name="stylist_note">Пожелания</string>
+    <string name="stylist_note_hint">Например, хочу что-то светлое</string>
+    <string name="stylist_suggest">Подобрать образ</string>
+    <string name="stylist_few_items_title">Мало вещей</string>
+    <string name="stylist_few_items_text">Для комплекта нужны верх и низ (или платье) и обувь. Добавьте их в гардероб.</string>
+    <string name="stylist_go_wardrobe">Перейти в гардероб</string>
+    <string name="stylist_another">Другой вариант</string>
+    <string name="stylist_saved">Сохранено</string>
+    <string name="stylist_save_outfit">Сохранить образ</string>
+    <string name="stylist_disclaimer">Разбор образа нейросетью — следующий этап. Сейчас комплект собирается по правилам: стиль вещи, повод, сезонность и сочетание цветов.</string>
+
+    <!-- ============ профиль ============ -->
+    <string name="profile_title">Профиль</string>
+    <string name="profile_my_wardrobe">Мой гардероб</string>
+    <string name="profile_stats">%1$s · %2$s</string>
+    <string name="profile_stat_items">вещей</string>
+    <string name="profile_stat_outfits">образов</string>
+    <string name="profile_stat_categories">категорий</string>
+    <string name="profile_about">О приложении</string>
+    <string name="profile_app_name">Название</string>
+    <string name="profile_app_version">Версия</string>
+    <string name="profile_app_platform">Платформа</string>
+    <string name="profile_app_storage">Хранение данных</string>
+    <string name="profile_storage_value">Локальная база Room</string>
+    <string name="profile_disclaimer">ИИ-подбор образа пока работает на правилах, а не на нейросети. Распознавание фото — тоже эвристика: категория по названию и цвет по среднему тону снимка. Подключение модели — следующий этап.</string>
+
+    <string name="widget_no_photo">Фото не добавлено</string>
+    <string name="badge_rules">Подбор по правилам · без ИИ</string>
+    <string name="recognizer_source">Эвристика: название и средний цвет фото</string>
+    <string name="outfit_default_name">Образ от %1$s</string>
+    <string name="demo_outfit_description">Демо-образ из гардероба</string>
+    <string name="stylist_saved_description">Подобрано стилистом</string>
+
+    <!-- ============ общее ============ -->
+
+    <!-- ============ главная ============ -->
+
+    <!-- ============ гардероб ============ -->
+
+    <!-- ============ карточка вещи ============ -->
+
+    <!-- ============ образы ============ -->
+
+    <!-- ============ конструктор образа ============ -->
+
+    <!-- ============ добавление и правка вещи ============ -->
+
+    <!-- ============ ИИ-стилист ============ -->
+
+    <!-- ============ профиль ============ -->
+
+    <!-- ============ сообщения и ошибки ============ -->
+    <string name="msg_item_saved">Вещь добавлена в гардероб</string>
+    <string name="msg_item_updated">Изменения сохранены</string>
+    <string name="msg_item_deleted">Вещь удалена</string>
+    <string name="msg_outfit_saved">Образ сохранён</string>
+    <string name="msg_outfit_deleted">Образ удалён</string>
+    <string name="msg_save_failed">Не удалось сохранить образ</string>
+    <string name="msg_name_required">Введите название вещи</string>
+    <string name="msg_need_two_items">В образе должно быть минимум две вещи</string>
+    <!-- ============ вход и регистрация ============ -->
+    <string name="auth_login_title">Вход</string>
+    <string name="auth_register_title">Регистрация</string>
+    <string name="auth_login_subtitle">Войдите, чтобы открыть свой гардероб и образы</string>
+    <string name="auth_register_subtitle">Придумайте логин и пароль — аккаунт создаётся на этом устройстве</string>
+    <string name="auth_login_label">Логин</string>
+    <string name="auth_login_hint">От 3 до 20 символов</string>
+    <string name="auth_password_label">Пароль</string>
+    <string name="auth_password_hint_register">Минимум 6 символов</string>
+    <string name="auth_password_hint_login">Ваш пароль</string>
+    <string name="auth_password_repeat_label">Повторите пароль</string>
+    <string name="auth_password_repeat_hint">Ещё раз тот же пароль</string>
+    <string name="auth_login_button">Войти</string>
+    <string name="auth_register_button">Зарегистрироваться</string>
+    <string name="auth_no_account">Нет аккаунта?</string>
+    <string name="auth_have_account">Уже есть аккаунт?</string>
+    <string name="auth_go_register">Создать</string>
+    <string name="auth_go_login">Войти</string>
+    <string name="auth_first_run_hint">Аккаунтов пока нет — создайте первый на экране «Регистрация»</string>
+    <string name="auth_local_note">Аккаунт хранится только на этом устройстве. Пароль сохраняется в виде хеша SHA-256 с солью, а не открытым текстом.</string>
+
+    <string name="auth_error_empty_login">Введите логин</string>
+    <string name="auth_error_empty_password">Введите пароль</string>
+    <string name="auth_error_login_short">Логин короче 3 символов</string>
+    <string name="auth_error_login_long">Логин длиннее 20 символов</string>
+    <string name="auth_error_login_spaces">Логин не должен содержать пробелы</string>
+    <string name="auth_error_password_short">Пароль короче 6 символов</string>
+    <string name="auth_error_password_mismatch">Пароли не совпадают</string>
+    <string name="auth_error_login_taken">Такой логин уже зарегистрирован — выберите другой</string>
+    <string name="auth_error_user_not_found">Пользователь с таким логином не найден</string>
+    <string name="auth_error_wrong_password">Неверный пароль</string>
+    <string name="auth_error_unknown">Не удалось выполнить вход, попробуйте ещё раз</string>
+
+    <string name="msg_logged_in">Вы вошли как %1$s</string>
+    <string name="msg_logged_out">Вы вышли из аккаунта</string>
+    <string name="profile_account">Аккаунт</string>
+    <string name="profile_logout">Выйти из аккаунта</string>
+</resources>
