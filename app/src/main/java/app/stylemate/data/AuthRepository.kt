@@ -41,7 +41,12 @@ sealed interface AuthResult {
  */
 class AuthRepository(
     /** Хранилище можно подменить в тесте: тогда ни Android, ни Room не нужны. */
-    private val userDao: UserDao
+    private val userDao: UserDao,
+    /**
+     * Где запомнить, кто вошёл: приложение открывается уже в аккаунте,
+     * а не каждый раз с формы входа. В тестах это подменяется заглушкой.
+     */
+    private val session: SessionStore = SessionStore.InMemory()
 ) {
 
     /** Кто сейчас вошёл; null — гость (приложение показывает экран входа). */
@@ -69,7 +74,7 @@ class AuthRepository(
         )
         return try {
             val id = userDao.insert(entity)
-            AuthResult.Success(id, login).also { _currentUser.value = it }
+            AuthResult.Success(id, login).also { remember(it) }
         } catch (e: Exception) {
             // На случай гонки: уникальный индекс не даст записать второй такой логин.
             // Любую другую ошибку хранилища не выдаём за «пустой логин».
@@ -83,12 +88,34 @@ class AuthRepository(
         validate(login, password)?.let { return it }
         val user = userDao.byLogin(login) ?: return AuthResult.UserNotFound
         if (hash(password, user.salt) != user.passwordHash) return AuthResult.WrongPassword
-        return AuthResult.Success(user.id, user.login).also { _currentUser.value = it }
+        return AuthResult.Success(user.id, user.login).also { remember(it) }
     }
 
     /** Выход: данные гардероба остаются в базе, гость просто не имеет к ним доступа из UI. */
     fun logout() {
         _currentUser.value = null
+        session.write(null)
+    }
+
+    /**
+     * Возвращает вход, который был до закрытия приложения.
+     *
+     * Пароль не спрашиваем: логин запомнен на этом устройстве, а данные
+     * показываются только его владельцу.
+     */
+    suspend fun restoreSession(): AuthResult.Success? {
+        val login = session.read() ?: return null
+        val user = userDao.byLogin(login) ?: run {
+            session.write(null)
+            return null
+        }
+        return AuthResult.Success(user.id, user.login).also { _currentUser.value = it }
+    }
+
+    /** Запомнить вошедшего: и в памяти, и на устройстве. */
+    private fun remember(success: AuthResult.Success) {
+        _currentUser.value = success
+        session.write(success.login)
     }
 
     /** Нормализация логина — единственное место, где решается, что считать одинаковыми логинами. */

@@ -234,16 +234,6 @@ fun AuthScreen(vm: AuthViewModel, onLoggedIn: () -> Unit) {
             )
         }
 
-        Spacer(Modifier.height(14.dp))
-        Text(
-            stringResource(R.string.auth_local_note),
-            style = MaterialTheme.typography.labelSmall,
-            color = Palette.InkTertiary,
-            textAlign = TextAlign.Center,
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 12.dp)
-        )
         Spacer(Modifier.height(40.dp))
     }
 }

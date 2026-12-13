@@ -38,6 +38,8 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.foundation.clickable
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -162,8 +164,15 @@ fun AddItemScreen(
         ) {
             // ---------- фото ----------
             Box(Modifier.fillMaxWidth()) {
+                // Своё фото — файл, у демо-вещи — картинка из ресурсов:
+                // без второй ветки при редактировании демо-вещи превью было пустым.
+                val previewModel: Any? = state.imageUri
+                    ?: state.demoImage?.let { name ->
+                        LocalContext.current.resources.getIdentifier(name, "drawable", LocalContext.current.packageName)
+                            .takeIf { it != 0 }
+                    }
                 PhotoPreview(
-                    model = state.imageUri,
+                    model = previewModel,
                     modifier = Modifier
                         .fillMaxWidth()
                         .aspectRatio(1.15f),
@@ -188,12 +197,29 @@ fun AddItemScreen(
 
             // ---------- подсказка по фото ----------
             SoftCard(modifier = Modifier.fillMaxWidth()) {
+                // Карточка «подсказка по фото» свёрнута: она нужна редко,
+                // а на экране телефона занимала пол-экрана над полями.
+                var hintExpanded by rememberSaveable { mutableStateOf(false) }
                 Column {
-                    Text(
-                        stringResource(R.string.add_ai_button),
-                        style = MaterialTheme.typography.titleMedium,
-                        color = Palette.Ink
-                    )
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clickable { hintExpanded = !hintExpanded },
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(
+                            stringResource(R.string.add_ai_button),
+                            style = MaterialTheme.typography.titleMedium,
+                            color = Palette.Ink,
+                            modifier = Modifier.weight(1f)
+                        )
+                        Text(
+                            if (hintExpanded) "−" else "+",
+                            style = MaterialTheme.typography.titleMedium,
+                            color = Palette.InkSecondary
+                        )
+                    }
+                    if (!hintExpanded) return@Column
                     Text(
                         stringResource(R.string.add_ai_hint),
                         style = MaterialTheme.typography.bodyMedium,

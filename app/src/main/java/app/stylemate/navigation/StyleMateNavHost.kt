@@ -136,7 +136,12 @@ fun StyleMateNavHost(
                 .background(Palette.Bg)
                 .padding(top = inner.calculateTopPadding(), bottom = inner.calculateBottomPadding())
         ) {
-            NavHost(navController = navController, startDestination = Routes.AUTH) {
+            // Вход проверяется до навигации: если аккаунт запомнен, сразу открывается главная.
+            val isLoggedIn = authVm.state.collectAsStateWithLifecycle().value.loggedInAs != null
+            NavHost(
+                navController = navController,
+                startDestination = if (isLoggedIn) Routes.HOME else Routes.AUTH
+            ) {
                 // ---------- вход и регистрация ----------
                 composable(Routes.AUTH) {
                     AuthScreen(

@@ -40,6 +40,8 @@ data class AddItemUiState(
     val isRecognizing: Boolean = false,
     val recognition: RecognitionResult? = null,
     val isSaving: Boolean = false,
+    /** Картинка из ресурсов (демо-вещь). Нужна, чтобы фото не пропало после сохранения. */
+    val demoImage: String? = null,
     /** Ошибка — ссылка на строковый ресурс: ViewModel не хранит русский текст. */
     @androidx.annotation.StringRes val errorRes: Int? = null
 )
@@ -90,7 +92,8 @@ class AddItemViewModel(
                     category = existing.category,
                     color = existing.color,
                     seasons = existing.seasons.toSet(),
-                    style = existing.style
+                    style = existing.style,
+                    demoImage = existing.demoImage
                 )
             }
         }
@@ -185,7 +188,8 @@ class AddItemViewModel(
                 category = s.category,
                 color = s.color,
                 seasons = if (s.seasons.isEmpty()) listOf(Season.DEMI) else s.seasons.toList(),
-                style = s.style
+                style = s.style,
+                demoImage = s.demoImage
             )
             if (item.id == 0L) {
                 repo.addItem(item)

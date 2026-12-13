@@ -57,6 +57,22 @@ object Migrations {
         }
     }
 
+    /**
+     * 4 → 5: вещи и образы теперь принадлежат аккаунту — появилась колонка `userId`.
+     *
+     * У старых записей владельца нет (`userId = 0`), поэтому после миграции
+     * репозиторий привязывает их к первому аккаунту — иначе гардероб,
+     * который уже был на устройстве, пропал бы из глаз.
+     */
+    val MIGRATION_4_5 = object : Migration(4, 5) {
+        override fun migrate(db: SupportSQLiteDatabase) {
+            db.execSQL("ALTER TABLE `clothing_items` ADD COLUMN `userId` INTEGER NOT NULL DEFAULT 0")
+            db.execSQL("CREATE INDEX IF NOT EXISTS `index_clothing_items_userId` ON `clothing_items` (`userId`)")
+            db.execSQL("ALTER TABLE `outfits` ADD COLUMN `userId` INTEGER NOT NULL DEFAULT 0")
+            db.execSQL("CREATE INDEX IF NOT EXISTS `index_outfits_userId` ON `outfits` (`userId`)")
+        }
+    }
+
     /** Все миграции по порядку — передаются в Room при создании базы. */
-    val ALL: Array<Migration> = arrayOf(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4)
+    val ALL: Array<Migration> = arrayOf(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5)
 }

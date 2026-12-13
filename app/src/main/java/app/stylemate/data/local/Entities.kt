@@ -5,10 +5,15 @@ import androidx.room.ForeignKey
 import androidx.room.Index
 import androidx.room.PrimaryKey
 
-/** Таблица вещей. */
-@Entity(tableName = "clothing_items")
+/**
+ * Таблица вещей.
+ *
+ * `userId` — чей это гардероб. Без него все аккаунты видели одни и те же вещи.
+ */
+@Entity(tableName = "clothing_items", indices = [Index("userId")])
 data class ClothingItemEntity(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val userId: Long = 0,
     val name: String,
     /** URI фотографии из Photo Picker; копия файла лежит в filesDir/images. */
     val imageUri: String?,
@@ -22,10 +27,11 @@ data class ClothingItemEntity(
     val createdAt: Long
 )
 
-/** Таблица образов. */
-@Entity(tableName = "outfits")
+/** Таблица образов. `userId` — чей это образ. */
+@Entity(tableName = "outfits", indices = [Index("userId")])
 data class OutfitEntity(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val userId: Long = 0,
     val name: String,
     val description: String,
     val creationDate: Long

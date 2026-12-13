@@ -6,6 +6,7 @@ import app.stylemate.domain.ClothingItem
 import app.stylemate.domain.Season
 import app.stylemate.domain.Style
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
@@ -83,7 +84,7 @@ class AccountAndWardrobeTest {
     @Test
     fun `новая вещь появляется в гардеробе`() = runBlocking {
         val dao = FakeClothingDao()
-        val repo = WardrobeRepository(ContextForTests, dao, FakeOutfitDao(), FakeLinkDao())
+        val repo = WardrobeRepository(ContextForTests, dao, FakeOutfitDao(), FakeLinkDao(), FakeUserDao(), MutableStateFlow(TEST_USER_ID))
 
         val id = repo.addItem(item("Чёрная футболка", Category.TOP))
 
@@ -96,7 +97,7 @@ class AccountAndWardrobeTest {
 
     @Test
     fun `повторное сохранение образа заменяет его вещи`() = runBlocking {
-        val repo = WardrobeRepository(ContextForTests, FakeClothingDao(), FakeOutfitDao(), FakeLinkDao())
+        val repo = WardrobeRepository(ContextForTests, FakeClothingDao(), FakeOutfitDao(), FakeLinkDao(), FakeUserDao(), MutableStateFlow(TEST_USER_ID))
         val top = repo.addItem(item("Рубашка", Category.TOP))
         val bottom = repo.addItem(item("Брюки", Category.BOTTOM))
         val dress = repo.addItem(item("Платье", Category.TOP))
@@ -115,7 +116,7 @@ class AccountAndWardrobeTest {
 
     @Test
     fun `удаление образа не удаляет вещи`() = runBlocking {
-        val repo = WardrobeRepository(ContextForTests, FakeClothingDao(), FakeOutfitDao(), FakeLinkDao())
+        val repo = WardrobeRepository(ContextForTests, FakeClothingDao(), FakeOutfitDao(), FakeLinkDao(), FakeUserDao(), MutableStateFlow(TEST_USER_ID))
         val top = repo.addItem(item("Рубашка", Category.TOP))
         val bottom = repo.addItem(item("Брюки", Category.BOTTOM))
         val id = repo.saveOutfit("Образ", "", listOf(top, bottom))

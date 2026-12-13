@@ -7,6 +7,7 @@ import app.stylemate.data.FakeClothingDao
 import app.stylemate.data.FakeLinkDao
 import app.stylemate.data.FakeOutfitDao
 import app.stylemate.data.FakeUserDao
+import app.stylemate.data.TEST_USER_ID
 import app.stylemate.data.WardrobeRepository
 import app.stylemate.presentation.auth.AuthMode
 import app.stylemate.presentation.auth.AuthViewModel
@@ -16,6 +17,7 @@ import app.stylemate.presentation.wardrobe.WardrobeViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.setMain
@@ -45,7 +47,7 @@ class ViewModelTest {
     private val clothing = FakeClothingDao()
     private val links = FakeLinkDao()
     private val auth = AuthRepository(users)
-    private val repo = WardrobeRepository(ContextForTests, clothing, FakeOutfitDao(links), links)
+    private val repo = WardrobeRepository(ContextForTests, clothing, FakeOutfitDao(links), links, users, MutableStateFlow(TEST_USER_ID))
     private val messages = MessageBus()
 
     @Before
@@ -106,6 +108,7 @@ class ViewModelTest {
     @Test
     fun `логин, занятый другим, зарегистрировать нельзя`() = runBlocking {
         auth.register("sofa", "secret123", "secret123")
+        auth.logout() // регистрация входит автоматически — здесь проверяем только отказ
         val vm = authViewModel()
         vm.onModeChange(AuthMode.REGISTER)
         vm.onLoginChange("SOFA")

@@ -54,7 +54,14 @@ class AuthViewModel(
 
     init {
         viewModelScope.launch {
-            _state.update { it.copy(hasUsers = auth.hasUsers()) }
+            // Если вход был сохранён, приложение открывается сразу в аккаунте.
+            val restored = auth.restoreSession()
+            _state.update {
+                it.copy(
+                    hasUsers = auth.hasUsers(),
+                    loggedInAs = restored?.login ?: it.loggedInAs
+                )
+            }
         }
     }
 

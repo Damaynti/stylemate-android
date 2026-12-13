@@ -269,7 +269,6 @@
     <string name="auth_go_register">Создать</string>
     <string name="auth_go_login">Войти</string>
     <string name="auth_first_run_hint">Аккаунтов пока нет — создайте первый на экране «Регистрация»</string>
-    <string name="auth_local_note">Аккаунт хранится только на этом устройстве. Пароль сохраняется в виде хеша SHA-256 с солью, а не открытым текстом.</string>
 
     <string name="auth_error_empty_login">Введите логин</string>
     <string name="auth_error_empty_password">Введите пароль</string>

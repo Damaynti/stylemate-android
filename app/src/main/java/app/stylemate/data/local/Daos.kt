@@ -12,17 +12,25 @@ import kotlinx.coroutines.flow.Flow
 @Dao
 interface ClothingDao {
 
-    @Query("SELECT * FROM clothing_items ORDER BY createdAt DESC")
-    fun observeAll(): Flow<List<ClothingItemEntity>>
+    /** Вещи одного аккаунта: у каждого пользователя свой гардероб. */
+    @Query("SELECT * FROM clothing_items WHERE userId = :userId ORDER BY createdAt DESC")
+    fun observeAll(userId: Long): Flow<List<ClothingItemEntity>>
 
-    @Query("SELECT * FROM clothing_items ORDER BY createdAt DESC")
-    suspend fun getAllOnce(): List<ClothingItemEntity>
+    @Query("SELECT * FROM clothing_items WHERE userId = :userId ORDER BY createdAt DESC")
+    suspend fun getAllOnce(userId: Long): List<ClothingItemEntity>
 
-    @Query("SELECT * FROM clothing_items WHERE id = :id")
-    suspend fun byId(id: Long): ClothingItemEntity?
+    @Query("SELECT * FROM clothing_items WHERE id = :id AND userId = :userId")
+    suspend fun byId(id: Long, userId: Long): ClothingItemEntity?
 
-    @Query("SELECT COUNT(*) FROM clothing_items")
-    suspend fun count(): Int
+    @Query("SELECT COUNT(*) FROM clothing_items WHERE userId = :userId")
+    suspend fun count(userId: Long): Int
+
+    /** Все вещи без разделения по аккаунтам — нужно только для переноса старых данных. */
+    @Query("SELECT * FROM clothing_items")
+    suspend fun getAllForMigration(): List<ClothingItemEntity>
+
+    @Query("UPDATE clothing_items SET userId = :userId WHERE id = :id")
+    suspend fun assignOwner(id: Long, userId: Long)
 
     // ABORT, а не REPLACE: REPLACE удаляет строку и каскадом уносит связи
     // из outfit_items, даже если мы просто хотели обновить вещь.
@@ -39,11 +47,17 @@ interface ClothingDao {
 @Dao
 interface OutfitDao {
 
-    @Query("SELECT * FROM outfits ORDER BY creationDate DESC")
-    fun observeAll(): Flow<List<OutfitEntity>>
+    @Query("SELECT * FROM outfits WHERE userId = :userId ORDER BY creationDate DESC")
+    fun observeAll(userId: Long): Flow<List<OutfitEntity>>
 
-    @Query("SELECT * FROM outfits WHERE id = :id")
-    suspend fun byId(id: Long): OutfitEntity?
+    @Query("SELECT * FROM outfits WHERE id = :id AND userId = :userId")
+    suspend fun byId(id: Long, userId: Long): OutfitEntity?
+
+    @Query("SELECT * FROM outfits")
+    suspend fun getAllForMigration(): List<OutfitEntity>
+
+    @Query("UPDATE outfits SET userId = :userId WHERE id = :id")
+    suspend fun assignOwner(id: Long, userId: Long)
 
     @Insert
     suspend fun insert(outfit: OutfitEntity): Long

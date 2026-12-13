@@ -27,15 +27,22 @@ class FakeClothingDao : ClothingDao {
     private val state = MutableStateFlow<List<ClothingItemEntity>>(emptyList())
     private var nextId = 1L
 
-    override fun observeAll(): Flow<List<ClothingItemEntity>> =
-        state.map { list -> list.sortedByDescending { it.createdAt } }
+    override fun observeAll(userId: Long): Flow<List<ClothingItemEntity>> =
+        state.map { list -> list.filter { it.userId == userId }.sortedByDescending { it.createdAt } }
 
-    override suspend fun getAllOnce(): List<ClothingItemEntity> =
-        state.value.sortedByDescending { it.createdAt }
+    override suspend fun getAllOnce(userId: Long): List<ClothingItemEntity> =
+        state.value.filter { it.userId == userId }.sortedByDescending { it.createdAt }
 
-    override suspend fun byId(id: Long): ClothingItemEntity? = state.value.firstOrNull { it.id == id }
+    override suspend fun byId(id: Long, userId: Long): ClothingItemEntity? =
+        state.value.firstOrNull { it.id == id && it.userId == userId }
 
-    override suspend fun count(): Int = state.value.size
+    override suspend fun count(userId: Long): Int = state.value.count { it.userId == userId }
+
+    override suspend fun getAllForMigration(): List<ClothingItemEntity> = state.value
+
+    override suspend fun assignOwner(id: Long, userId: Long) {
+        state.value = state.value.map { if (it.id == id) it.copy(userId = userId) else it }
+    }
 
     override suspend fun insert(item: ClothingItemEntity): Long {
         val id = nextId++
@@ -62,9 +69,17 @@ class FakeOutfitDao(private val links: FakeLinkDao = FakeLinkDao()) : OutfitDao 
     private val outfits = MutableStateFlow<List<OutfitEntity>>(emptyList())
     private var nextId = 1L
 
-    override fun observeAll(): Flow<List<OutfitEntity>> = outfits
+    override fun observeAll(userId: Long): Flow<List<OutfitEntity>> =
+        outfits.map { list -> list.filter { it.userId == userId } }
 
-    override suspend fun byId(id: Long): OutfitEntity? = outfits.value.firstOrNull { it.id == id }
+    override suspend fun byId(id: Long, userId: Long): OutfitEntity? =
+        outfits.value.firstOrNull { it.id == id && it.userId == userId }
+
+    override suspend fun getAllForMigration(): List<OutfitEntity> = outfits.value
+
+    override suspend fun assignOwner(id: Long, userId: Long) {
+        outfits.value = outfits.value.map { if (it.id == id) it.copy(userId = userId) else it }
+    }
 
     override suspend fun insert(outfit: OutfitEntity): Long {
         val id = nextId++
@@ -149,3 +164,6 @@ class FakeLinkDao : LinkDao {
  * не засеваются, поэтому достаточно пустой заглушки.
  */
 object ContextForTests : android.content.ContextWrapper(null)
+
+/** Аккаунт, от имени которого работают тесты гардероба и образов. */
+const val TEST_USER_ID: Long = 1L
